@@ -16,25 +16,7 @@ ses projets. Le RAG (Retrieval Augmented Generation) consiste à aller chercher 
 utiles dans les documents, puis à les donner au modèle dans le prompt pour qu'il réponde
 en s'appuyant dessus.
 
-```
- Documents (PDF, DOCX, CSV, images, audio)
-        |  extraction du texte  (étape 2)
-        v
- Texte / Markdown
-        |  découpage en chunks  (étape 4)
-        v
- Chunks
-        |  embeddings mistral-embed  (étape 3)
-        v
- Index FAISS  <====  question de l'utilisateur, transformée en vecteur
-        |
-        |  les k chunks les plus proches  (étape 5)
-        v
- Prompt = consignes + extraits + question
-        |
-        v
- Mistral  >  réponse avec ses sources  (étapes 6 à 8)
-```
+![Principe du RAG](docs/images/principe_rag.png)
 
 ## Le cas d'usage
 
@@ -80,8 +62,6 @@ python -m venv venv
 venv\Scripts\activate
 
 # clé API Mistral (gratuite sur https://console.mistral.ai/)
-copy .env.example .env
-# puis ouvrir .env et remplacer ta_cle_api_mistral par sa clé
 ```
 
 Chaque partie a ses dépendances, pour ne pas installer Whisper ou PyTorch quand on veut
