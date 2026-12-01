@@ -1,0 +1,31 @@
+# Dépendances des scripts d'exploration (étapes 1 à 5).
+# Les applications Streamlit (06, 07, 08) et l'évaluation (09) ont leur propre requirements.txt.
+
+python-dotenv>=1.0
+mistralai>=2.0,<4
+numpy
+pandas
+scikit-learn
+matplotlib
+plotly
+
+# 01 : LLM local
+transformers
+torch
+accelerate
+
+# 02 : extraction de texte, OCR, audio
+PyPDF2>=3.0
+markitdown[pdf]
+pymupdf4llm
+easyocr
+openai-whisper
+docling
+
+# 03 : embeddings open source
+sentence-transformers
+
+# 04 et 05 : découpage et index
+langchain-text-splitters>=0.3
+spacy
+faiss-cpu>=1.8
