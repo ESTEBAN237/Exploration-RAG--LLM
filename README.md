@@ -1,4 +1,4 @@
-# Exploration RAG & LLM
+# Exploration et implementation d'un RAG pour une Mairie 
 
 Projet réalisé en suivant la formation OpenClassrooms **« Mettez en place un RAG pour un LLM »**.
 L'objectif : construire pas à pas un assistant capable de répondre aux questions des citoyens
