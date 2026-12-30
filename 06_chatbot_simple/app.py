@@ -70,7 +70,13 @@ def generer_reponse(prompt_messages):
             temperature=0.3,
         )
         if response.choices:
-            return response.choices[0].message.content
+            contenu = response.choices[0].message.content
+            # Mistral Large renvoie une liste (réflexion + texte) : on ne garde que le texte
+            if isinstance(contenu, list):
+                contenu = "".join(b.text for b in contenu if getattr(b, "type", None) == "text")
+            return contenu
+        
+   
         return "Désolé, l'API n'a pas renvoyé de réponse."
     except Exception as e:
         logging.exception("Erreur pendant l'appel à client.chat.complete")
