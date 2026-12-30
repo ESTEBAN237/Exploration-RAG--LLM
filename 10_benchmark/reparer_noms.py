@@ -1,5 +1,6 @@
 """Repère les noms de fichiers aux accents cassés (« RÃˆGLEMENT » au lieu de « RÈGLEMENT »)."""
 
+import argparse
 from pathlib import Path
 
 DONNEES = Path(__file__).resolve().parent.parent / "data"
@@ -14,11 +15,26 @@ def repare(nom):
         return nom
 
 
-total = 0
-for chemin in DONNEES.rglob("*"):
-    nouveau = repare(chemin.name)
-    if nouveau != chemin.name:
-        total += 1
-        print(f"{chemin.name}\n  -> {nouveau}")
+parser = argparse.ArgumentParser(description="Répare les noms de fichiers aux accents cassés.")
+parser.add_argument("--appliquer", action="store_true", help="renommer vraiment les fichiers")
+args = parser.parse_args()
 
-print(f"\n{total} fichiers avec des accents cassés.")
+total = 0
+# du plus profond au moins profond, pour renommer les fichiers avant leurs dossiers
+for chemin in sorted(DONNEES.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+    nouveau = repare(chemin.name)
+    if nouveau == chemin.name:
+        continue
+    cible = chemin.with_name(nouveau)
+    if cible.exists():
+        print(f"IGNORÉ (le fichier existe déjà) : {nouveau}")
+        continue
+    total += 1
+    print(f"{chemin.name}\n  -> {nouveau}")
+    if args.appliquer:
+        chemin.rename(cible)
+
+if args.appliquer:
+    print(f"\n{total} fichiers renommés.")
+else:
+    print(f"\n{total} fichiers à renommer. Relance avec --appliquer pour le faire.")
